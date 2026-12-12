@@ -4445,7 +4445,7 @@ Module.EquipmentModule = (function()
             PlayerManager:Travel(NpcPivot)
         else Module:ComF(unpack(Name));task.wait(0.5) end
 
-        return 'To ' .. Npc .. "."
+        return true
     end
 
     return EquipmentModule
