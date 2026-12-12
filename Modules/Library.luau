@@ -1857,7 +1857,7 @@ function Module:Window(Args)
                 Parent = NewPage,
                 Size = UDim2.new(1, 0, 0, 160),
                 ScaleType = Enum.ScaleType.Crop,
-                Image = "rbxassetid://128986022665920"
+                Image = "rbxassetid://122876530040133"
             })
 
             Module.New("UICorner", {
