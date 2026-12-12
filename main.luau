@@ -1,3 +1,6 @@
+repeat task.wait(0.1)
+until game:GetService('Players') and game:GetService('Players').LocalPlayer and game:GetService('Players').LocalPlayer:FindFirstChildOfClass('PlayerGui')
+
 local _ENV = (getgenv or getrenv or getfenv)()
 
 local Owner = "vita8it"
