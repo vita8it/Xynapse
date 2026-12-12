@@ -918,6 +918,10 @@ function Module:Window(Args)
             local Row = Module.NewRows(NewPage, {
                 Title = Title, Footer = Footer, Icon = Icon,
             })
+            
+            Row:Padding("Right", {
+                PaddingRight = 13
+            })
 
             local Texts = Module.New("TextLabel", {
                 Name = "Text",
@@ -926,7 +930,11 @@ function Module:Window(Args)
                 BackgroundTransparency = 1,
                 Size = UDim2.fromOffset(0, 0),
                 Selectable = false,
-                FontFace = Module.FontMedium,
+                FontFace = Font.new(
+                    "rbxassetid://12187374537",
+                    FontWeight.Medium,
+                    FontStyle.Normal
+                ),
                 RichText = true,
                 Visible = Text and true or false,
                 Text = tostring(Text),
@@ -1848,14 +1856,14 @@ function Module:Window(Args)
                 Name = "Banner",
                 Parent = NewPage,
                 Size = UDim2.new(1, 0, 0, 160),
-                Image = Module.Asset(Id) or "rbxassetid://128986022665920",
-                ScaleType = Enum.ScaleType.Crop
-            }) do
-                Module.New("UICorner", {
-                    CornerRadius = UDim.new(0, 6),
-                    Parent = Banner
-                })
-            end
+                ScaleType = Enum.ScaleType.Crop,
+                Image = "rbxassetid://128986022665920"
+            })
+
+            Module.New("UICorner", {
+                CornerRadius = UDim.new(0, 6),
+                Parent = Banner
+            })
         end
 
         function TabModule:SectionBanner(Args)
@@ -1929,7 +1937,7 @@ function Module:Window(Args)
 
             return Banner
         end
-        
+
         return TabModule
     end
 
