@@ -1842,13 +1842,13 @@ function Module:Window(Args)
             return DropdownModule
         end
 
-        function TabModule:Banner()
+        function TabModule:Banner(Id)
             local Banner = Module.New("ImageLabel", {
                 BackgroundTransparency = 1,
                 Name = "Banner",
                 Parent = NewPage,
                 Size = UDim2.new(1, 0, 0, 160),
-                Image = "rbxassetid://102933007142060",
+                Image = Module.Asset(Id) or "rbxassetid://128986022665920",
                 ScaleType = Enum.ScaleType.Crop
             }) do
                 Module.New("UICorner", {
