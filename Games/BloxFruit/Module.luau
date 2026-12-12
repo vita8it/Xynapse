@@ -1572,7 +1572,7 @@ Module.DataModule = (function()
     local Data = Player:WaitForChild('Data', math.huge)
 
     local DataModule = {} do
-        DataModule.__Data = Module:Import('Games/DateModule')(GameInfo.Sea)
+        DataModule.__Data = Module:Import('Games/BloxFruit/DateModule')(GameInfo.Sea)
         DataModule.__Currently = DataModule.__Data.Currently
     end
 
