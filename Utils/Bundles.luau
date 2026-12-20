@@ -976,7 +976,7 @@ Bundles:NewBundle("Plugins", function()
                 Plugins:Button(Managers, {
                     "Copy Joiner", "Copy the script and run it to join this server."
                 }, function()
-                    pcall(_ENV.setclipboard, `game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, {tostring(JobId)}, game.Players.LocalPlayer)`)
+                    pcall(_ENV.setclipboard, `game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, "{tostring(JobId)}", game.Players.LocalPlayer)`)
                 end)
             end
         end return Plugins.Library:Load()
