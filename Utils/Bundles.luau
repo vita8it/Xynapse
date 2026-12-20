@@ -714,7 +714,31 @@ Bundles:NewBundle("Visualize", function()
 end)
 
 Bundles:NewBundle("Utilities", function()
-    local Utilities = {}
+    local Utilities = {
+        Units = {
+            { Name = "year",   Seconds = 31536000 },
+            { Name = "month",  Seconds = 2592000 },
+            { Name = "day",    Seconds = 86400 },
+            { Name = "hour",   Seconds = 3600 },
+            { Name = "min",    Seconds = 60 },
+            { Name = "second", Seconds = 1 },
+        }
+    }
+    
+    function Utilities:FormatTime(TimeStamp)
+        local Now = os.time()
+        local Diff = math.max(0, os.difftime(Now, TimeStamp))
+
+        for _, Unit in Utilities.Units do
+            local Amount = math.floor(Diff / Unit.Seconds)
+
+            if Amount >= 1 then
+                return `{Amount} {Unit.Name}{Amount > 1 and "s" or ""} ago.`
+            end
+        end
+
+        return "Just Now."
+    end
 
     function Utilities:TableToString(Value, Indent, Seen)
         Indent = Indent or 0
