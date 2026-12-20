@@ -324,7 +324,8 @@ Bundles:NewBundle('GoodQueue', function()
     function GoodQueue:RunQueue()
         task.spawn(function()
             local Success, Error = xpcall(function()
-                while _ENV.Session == Session do task.wait()
+                while _ENV.Session == Session do
+                    task.wait(Bundles.Settings.Smoothing and 0.25 or 0)
                     _ENV.OnFarm = self:GetQueue() ~= nil
                 end
 
@@ -357,7 +358,7 @@ Bundles:NewBundle('GoodQueue', function()
         end
     end
     
-    function GoodQueue:While(Value, Interval, Callback, Break)
+    function GoodQueue:While(Value, Interval, Callback)
         Interval = Interval or 0.1
 
         while Value and _ENV.Session == Session do
@@ -367,8 +368,6 @@ Bundles:NewBundle('GoodQueue', function()
                 local Success, Error = pcall(Callback)
                 if not Success then error(Error, 0) end
             end
-
-            if Break and Break() then break end
 
             repeat Heartbeat:Wait()
             until os.clock() - Start >= Interval or _ENV.Session ~= Session
@@ -904,6 +903,10 @@ Bundles:NewBundle("Plugins", function()
             end
 
             Managers:Section("Miscellaneous") do
+                Plugins:Toggle(Managers, {
+                    "Smooth Mode", "Run sequencable queue loop with 0.25 delay.",
+                }, "Smoothing")
+                
                 Plugins:Toggle(Managers, {
                     "White Screen", "Disabled 3D Rendering to improve performance.",
                 }, "White Screen", function(Value) Helpers:Set3d(Value) end)
