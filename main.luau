@@ -12,7 +12,9 @@ local Games = {
     [ 994732206 ] = "3166eef178bf3396c23170ea7595ad93"
 }
 
-local Importer = {}
+local Importer = {} do
+    Importer.IsDowned = true
+end
 
 local WorkSpace = game:GetService('Workspace')
 local Players = game:GetService('Players')
@@ -45,6 +47,9 @@ end
 local Signature = Games[ GameId ]
 
 if Signature then 
+    if Importer.IsDowned then
+        return Player:Kick("Xynapse was downed for now.")
+    end
     return Importer:LoadScript(Signature)() 
 end
 
