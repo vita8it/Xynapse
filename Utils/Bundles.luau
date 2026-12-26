@@ -336,7 +336,7 @@ Bundles:NewBundle('GoodQueue', function()
             if not Success and _ENV.Session == Session then
                 self:Error(Error) task.delay(3, function()
                     if _ENV.Session == Session then
-                        self:ResetQueue()
+                        self:Refresh()
                     end
                 end)
             end
